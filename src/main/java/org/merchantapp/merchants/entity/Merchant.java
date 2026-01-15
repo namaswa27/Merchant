@@ -1,31 +1,36 @@
 package org.merchantapp.merchants.entity;
 
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.relational.core.mapping.Column;
-import org.springframework.data.relational.core.mapping.Table;
+import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.io.Serializable;
 import java.util.Objects;
 
-@Table("merchants")
+
+@Entity
+@Table(name = "merchants")
 public class Merchant implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-
     @Id
-    @Column("id")
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @jakarta.persistence.Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.BIGINT)
     private Long id;
 
-    @Column("business_name")
+    @Column(name = "business_name")
     private String businessName;
 
-    @Column("business_type")
+    @Column(name = "business_type")
     private String business_type;
 
-    @Column("tax_id")
+    @Column(name ="tax_id")
     private int taxId;
+
+
 
     public Long getId() {
         return id;
