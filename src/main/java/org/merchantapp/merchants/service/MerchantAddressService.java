@@ -9,7 +9,9 @@ public interface MerchantAddressService {
 
     MerchantAddressDTO update (MerchantAddressDTO maDTO);
 
-    MerchantAddressDTO partialUpdate (MerchantAddressDTO maDTO);
+    ;
+
+    MerchantAddressDTO partialUpdate(Long id, MerchantAddressDTO merchantAddressDTO);
 
     MerchantAddressDTO findOne (Long id);
 
