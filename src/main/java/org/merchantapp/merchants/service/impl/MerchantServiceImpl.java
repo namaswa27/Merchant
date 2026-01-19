@@ -153,6 +153,7 @@ public class MerchantServiceImpl implements MerchantService {
     /**
      * Map Merchant entity to MerchantDTO (including relationships)
      */
+
     private MerchantDTO mapToDTO(Merchant merchant) {
         MerchantDTO dto = new MerchantDTO();
         dto.setId(merchant.getId());
@@ -215,7 +216,7 @@ public class MerchantServiceImpl implements MerchantService {
     /**
      * Map MerchantContactInformationDTO to MerchantContactInformation entity
      */
-    private MerchantContactInformation mapToContactEntity(MerchantContactInformationDTO dto) {
+    public MerchantContactInformation mapToContactEntity(MerchantContactInformationDTO dto) {
         MerchantContactInformation contact = new MerchantContactInformation();
         contact.setId(dto.getId());
         contact.setContactEmail(dto.getContactEmail());
@@ -228,7 +229,7 @@ public class MerchantServiceImpl implements MerchantService {
     /**
      * Map MerchantContactInformation entity to MerchantContactInformationDTO
      */
-    private MerchantContactInformationDTO mapToContactDTO(MerchantContactInformation contact) {
+    public MerchantContactInformationDTO mapToContactDTO(MerchantContactInformation contact) {
         MerchantContactInformationDTO dto = new MerchantContactInformationDTO();
         dto.setId(contact.getId());
         dto.setContactEmail(contact.getContactEmail());

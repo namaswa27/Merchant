@@ -1,12 +1,18 @@
 package org.merchantapp.merchants.service.impl;
 
 import org.merchantapp.merchants.entity.Merchant;
+import org.merchantapp.merchants.entity.MerchantAddress;
 import org.merchantapp.merchants.entity.MerchantContactInformation;
 import org.merchantapp.merchants.repository.MerchantContactInformationRepository;
 import org.merchantapp.merchants.repository.MerchantRepository;
 import org.merchantapp.merchants.service.MerchantContactInformationService;
+import org.merchantapp.merchants.service.dto.MerchantAddressDTO;
 import org.merchantapp.merchants.service.dto.MerchantContactInformationDTO;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class MerchantContactInformationServiceImpl implements MerchantContactInformationService {
@@ -90,22 +96,60 @@ public class MerchantContactInformationServiceImpl implements MerchantContactInf
     }
 
     @Override
-    public MerchantContactInformationDTO partialUpdate(MerchantContactInformationDTO mciDTO) {
-        return null;
+    public MerchantContactInformationDTO partialUpdate(MerchantContactInformationDTO mciDTO, Long id) {
+
+        MerchantContactInformation merchantContactInformation = merchantContactInformationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("MerchantContactInformation not found with id: " + id));
+
+        if(mciDTO.getContactNumber() !=null){
+            merchantContactInformation.setContactNumber(mciDTO.getContactNumber());
+        }
+        if(mciDTO.getContactEmail() != null){
+            merchantContactInformation.setContactNumber(mciDTO.getContactEmail());
+        }
+        if (mciDTO.getWebsite() !=null){
+            merchantContactInformation.setWebsite(mciDTO.getWebsite());
+        }
+        if(mciDTO.getContactType() !=null){
+
+            merchantContactInformation.setContactType(mciDTO.getContactType());
+        }
+
+        merchantContactInformation = merchantContactInformationRepository.save(merchantContactInformation);
+        return mapToDTO(merchantContactInformation);
     }
+
+
 
     @Override
     public MerchantContactInformationDTO findOne(Long id) {
-        return null;
+
+        MerchantContactInformation merchantContactInformation = merchantContactInformationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("MerchantAddress not found with id: " + id));
+        return mapToDTO(merchantContactInformation);
+
+
     }
 
+
+
+
     @Override
-    public MerchantContactInformationDTO findAll() {
-        return null;
+    public List<MerchantContactInformationDTO> findAll() {
+        return  merchantContactInformationRepository.findAll()
+                .stream()
+                .map(this::mapToDTO)
+                .collect(Collectors.toList());
     }
 
     @Override
     public void delete(Long id) {
+        if (!merchantContactInformationRepository.existsById(id)) {
+            throw new RuntimeException("Merchant not found with id: " + id);
+        }
+        merchantContactInformationRepository.deleteById(id);
+    }
+
 
     }
-}
+

@@ -6,21 +6,21 @@ import org.merchantapp.merchants.repository.MerchantAddressRepository;
 import org.merchantapp.merchants.repository.MerchantRepository;
 import org.merchantapp.merchants.service.MerchantAddressService;
 import org.merchantapp.merchants.service.dto.MerchantAddressDTO;
-import org.merchantapp.merchants.service.dto.MerchantDTO;
 import org.springframework.stereotype.Service;
+
+import java.util.stream.Collectors;
 
 @Service
 public class MerchantAddressServiceImplementation implements MerchantAddressService {
 
     private final MerchantAddressRepository merchantAddressRepository;
 
-    public MerchantAddressServiceImplementation(MerchantAddressRepository merchantAddressRepository) {
+    private final MerchantRepository merchantRepository;
+
+    public MerchantAddressServiceImplementation(MerchantAddressRepository merchantAddressRepository, MerchantRepository merchantRepository) {
         this.merchantAddressRepository = merchantAddressRepository;
-
-
+        this.merchantRepository = merchantRepository;
     }
-
-    MerchantRepository merchantRepository;
 
     public MerchantAddressDTO save(MerchantAddressDTO addressDTO) {
         // Create new entity
@@ -31,6 +31,7 @@ public class MerchantAddressServiceImplementation implements MerchantAddressServ
         address.setStreetAddress(addressDTO.getStreetAddress());
         address.setCountry(addressDTO.getCountry());
         address.setZipCode(addressDTO.getZipCode());
+        address.setState(address.getState());
 
         // If this address belongs to a merchant, set the relationship
         if (addressDTO.getMerchantId() != null) {
@@ -54,6 +55,7 @@ public class MerchantAddressServiceImplementation implements MerchantAddressServ
         dto.setStreetAddress(address.getStreetAddress());
         dto.setCountry(address.getCountry());
         dto.setZipCode(address.getZipCode());
+        dto.setState(address.getState());
 
         if (address.getMerchant() != null) {
             dto.setMerchantId(address.getMerchant().getId());
@@ -111,7 +113,6 @@ public class MerchantAddressServiceImplementation implements MerchantAddressServ
             merchantAddress.setCountry(merchantAddressDTO.getCountry());
         }
 
-
         if (merchantAddressDTO.getZipCode() != null) {
             merchantAddress.setZipCode(merchantAddressDTO.getZipCode());
 
@@ -127,17 +128,25 @@ public class MerchantAddressServiceImplementation implements MerchantAddressServ
 
     @Override
     public MerchantAddressDTO findOne(Long id) {
-        return null;
+        MerchantAddress merchantAddress = merchantAddressRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("MerchantAddress not found with id: " + id));
+        return mapToDTO(merchantAddress);
+
     }
 
     @Override
     public MerchantAddressDTO findAll() {
-        return null;
+        return (MerchantAddressDTO) merchantAddressRepository.findAll()
+                .stream()
+                .map(this::mapToDTO)
+                .collect(Collectors.toList());
     }
-
     @Override
     public void delete(Long id) {
-
+        if (!merchantAddressRepository.existsById(id)) {
+            throw new RuntimeException("Merchant not found with id: " + id);
+        }
+        merchantAddressRepository.deleteById(id);
     }
 }
 
