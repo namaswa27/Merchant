@@ -1,4 +1,20 @@
 package org.merchantapp.merchants.service;
 
-public interface MerchantAddress {
+import org.merchantapp.merchants.service.dto.MerchantAddressDTO;
+import org.merchantapp.merchants.service.dto.MerchantDTO;
+
+public interface MerchantAddressService {
+
+    MerchantAddressDTO save (MerchantAddressDTO maDTO);
+
+    MerchantAddressDTO update (MerchantAddressDTO maDTO);
+
+    MerchantAddressDTO partialUpdate (MerchantAddressDTO maDTO);
+
+    MerchantAddressDTO findOne (Long id);
+
+    MerchantAddressDTO findAll ();
+
+    void delete (Long id);
+
 }
